@@ -38,6 +38,7 @@ with lib;
     (v: {
       rocqPackages.rocq-core.override.version = v;
       rocqPackages.coq.override.version = v;
+      rocqPackages.micromega-plugin.override.version = v;
       rocqPackages.stdlib.override.version = v;
       rocqPackages.vsrocq-language-server.job = false;
       rocqPackages.heq.job = false;
