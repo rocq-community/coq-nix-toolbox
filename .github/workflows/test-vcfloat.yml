@@ -1,0 +1,50 @@
+name: Test VCFloat
+
+on:
+  pull_request:
+    paths:
+      - .nix/nixpkgs.nix
+      - .github/workflows/test-vcfloat.yml
+
+permissions:
+  contents: read
+
+jobs:
+  vcfloat:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - bundle: "9.0"
+            os: ubuntu-latest
+          - bundle: "9.0"
+            os: ubuntu-24.04-arm
+          - bundle: "9.0"
+            os: macos-latest
+          - bundle: "9.1"
+            os: ubuntu-latest
+          - bundle: "9.2"
+            os: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v31
+        with:
+          nix_path: nixpkgs=channel:nixpkgs-unstable
+      - uses: cachix/cachix-action@v16
+        with:
+          name: coq-community
+          extraPullNames: coq, math-comp
+          skipPush: true
+      - name: Build and check VCFloat
+        env:
+          NIXPKGS_ALLOW_UNFREE: "1"
+          ROCQ_BUNDLE: ${{ matrix.bundle }}
+        run: |
+          output=$(nix-build --no-out-link --argstr bundle "$ROCQ_BUNDLE" --argstr job vcfloat)
+          if [[ ! -f "$output/lib/coq/$ROCQ_BUNDLE/user-contrib/vcfloat/VCFloat.vo" ]]; then
+            echo "VCFloat did not install VCFloat.vo for Rocq $ROCQ_BUNDLE" >&2
+            exit 1
+          fi
