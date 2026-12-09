@@ -101,8 +101,12 @@ with initial.lib; let
   jsonBundle = tryToJson selected-instance.bundle "jsonBundle";
   coq-lsp = if selected-instance.pkgs.rocqPackages?coq-lsp then
      [ selected-instance.pkgs.rocqPackages.coq-lsp ] else [];
-  vscoq = if selected-instance.pkgs.rocqPackages?vscoq-language-server then
-     [ selected-instance.pkgs.rocqPackages.vscoq-language-server ] else [];
+  vscoq = if selected-instance.pkgs.rocqPackages?vscoq-language-server
+          then [ selected-instance.pkgs.rocqPackages.vscoq-language-server ]
+          else
+            if selected-instance.pkgs.rocqPackages?vsrocq-language-server
+            then [ selected-instance.pkgs.rocqPackages.vsrocq-language-server ]
+            else [];
   emacs = selected-instance.pkgs.emacs.pkgs.withPackages
     (epkgs: with epkgs.melpaPackages; [ proof-general ]);
   emacsInit = ./emacs-init.el;
