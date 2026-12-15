@@ -1,4 +1,4 @@
 fetchTarball {
-    url = "https://github.com/NixOS/nixpkgs/archive/d8cadf8a0f19ca29e1cb5a3a9a620537dfbdcabe.tar.gz";
-    sha256 = "025l6r57m72nqbmq1zgvx4prrh07kxrm15h97q3cccj51hpgl2z7";
-  }
+         url = "https://github.com/proux01/nixpkgs/archive/35df04b300aae09c26d93dbcff1642d44e2c2714.tar.gz";
+         sha256 = "0w2cqr0rlfkkcmg4pfds7dzs482w656ppqxgr65pbnlg7pl5hry3";
+       }
