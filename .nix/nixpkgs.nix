@@ -1,4 +1,4 @@
 fetchTarball {
-         url = "https://github.com/womeier/nixpkgs/archive/1c235216f2524e4708a6d878868c229553ef3f89.tar.gz";
-         sha256 = "02934amcci2vdpl9i6kkpxjyaz2fjp3dd02vm1p09ig85i0gkm55";
+         url = "https://github.com/womeier/nixpkgs/archive/1da0f9cc40c1a8cfcd4bbd2198da4af0a0d749c3.tar.gz";
+         sha256 = "10v2wdfvswhkasy13c9z6sjg9qx2n67wybfnxxqxa2rxxqqlrmq6";
        }
